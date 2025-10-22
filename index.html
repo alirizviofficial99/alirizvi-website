@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portfolio | SYED MOHAMMAD ALI RIZVI</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="titleavaali.png" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg:#0b0b0b;
+        --card:#0f0f0f;
+        --muted:#bfc3c6;
+        --accent:#ffd800;
+        --white:#ffffff;
+        --radius:14px;
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{
+        margin:0;background:linear-gradient(180deg,var(--bg),#060606 120%);color:var(--white);
+        font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+        -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.5;
+        padding:36px 20px;display:flex;justify-content:center;
+      }
+      .container{width:100%;max-width:1100px}
+
+      /* Header */
+      header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+      .logo{display:flex;align-items:center;gap:12px}
+
+      /* Yellow rounded-square profile badge: image or fallback initials */
+      .logo-badge{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffd84d);display:flex;align-items:center;justify-content:center;color:#111;font-weight:700;font-size:18px;box-shadow:0 8px 28px rgba(0,0,0,0.6);position:relative;overflow:hidden}
+      .logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+      .logo-text{display:flex;flex-direction:column}
+      .name{font-weight:700;font-size:15px}
+      .subtle{color:var(--muted);font-size:13px}
+
+      nav{display:flex;gap:12px;align-items:center}
+      nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;padding:8px;border-radius:8px;position:relative;overflow:hidden}
+      nav a::after{content:'';position:absolute;inset:0;background:rgba(255,216,0,0.06);opacity:0;transition:opacity .28s}
+      nav a:hover{color:var(--accent)}
+      nav a:hover::after{opacity:1}
+
+/* Logo badge hover effect */
+.logo-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #ffd84d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.logo-badge:hover {
+  transform: scale(1.2); /* grows bigger smoothly */
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8); /* lift effect */
+}
+
+.logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.logo-badge:hover img {
+  transform: scale(1.1); /* subtle zoom of the image inside */
+}
+
+/* Initials fallback remains the same */
+#initials {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-weight: 700;
+  font-size: 18px;
+  color: #111;
+  transition: transform 0.3s ease;
+}
+
+.logo-badge:hover #initials {
+  transform: scale(1.1); /* match zoom effect for initials */
+}
+
+
+
+.about {
+  background: #111;
+  padding: 80px 20px;
+  color: #fff;
+}
+
+.about h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #FFD800;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about-text {
+  flex: 1 1 60%;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #ccc;
+}
+
+.about-text strong {
+  color: #FFD800;
+}
+
+.about-text .tagline {
+  margin-top: 20px;
+  color: #fff;
+  font-style: italic;
+  text-align: left;
+}
+
+.about-pfp {
+  flex: 1 1 35%;
+  display: flex;
+  justify-content: center;
+}
+
+.about-pfp img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #FFD800;
+  box-shadow: 0 0 20px rgba(255, 216, 0, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.about-pfp img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(255, 216, 0, 0.6);
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .about-pfp img {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* ----- Collage Grid for Post Designs (2 rows of 3 images) ----- */
+.collage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 images per row */
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* Keep images square */
+.collage-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* ensures square images */
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 2px solid rgba(255, 216, 0, 0.15);
+  cursor: pointer;
+}
+
+.collage-grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 216, 0, 0.4);
+  border-color: #FFD800;
+}
+
+/* Mobile adjustments: 2 images per row on small screens */
+@media (max-width: 768px) {
+  .collage-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile adjustments: 1 image per row on very small screens */
+@media (max-width: 480px) {
+  .collage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Professional CV Button ----- */
+.btn-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #111; /* dark text for readability */
+  background: #FFD800; /* golden accent color */
+  border: 2px solid #FFD800;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(255, 216, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.btn-resume:hover {
+  background: #fff;
+  color: #FFD800;
+  box-shadow: 0 8px 20px rgba(255, 216, 0, 0.5);
+  transform: translateY(-3px);
+}
+
+/* Social buttons styling */
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffff; /* dark circle */
+  border: 2px solid rgb(255, 217, 0); /* subtle yellow border */
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.social-btn img {
+  width: 24px; /* icon size */
+  height: 24px;
+}
+
+.social-btn:hover {
+  background: #FFD800; /* yellow on hover */
+  box-shadow: 0 6px 20px rgba(255, 216, 0, 0.6);
+}
+
+.social-btn:hover img {
+  filter: invert(1); /* makes dark icon white on yellow background */
+}
+
+
+      /* Buttons: glow + lift */
+      .btn{background:var(--accent);color:#111;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;display:inline-block;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(255,208,0,0.06)}
+      .btn::after{content:'';position:absolute;inset:0;border-radius:10px;box-shadow:0 0 0 rgba(255,208,0,0);transition:all 260ms}
+      .btn:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(255,209,0,0.12)}
+      .btn:hover::after{box-shadow:0 0 40px rgba(255,209,0,0.12)}
+      .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white)}
+      .btn.secondary:hover{color:var(--accent);border-color:rgba(255,209,0,0.25)}
+
+      /* Layout */
+      .hero{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start;margin-bottom:30px}
+      .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;box-shadow:0 8px 40px rgba(0,0,0,0.6)}
+      .intro h1{margin:0;font-size:26px}
+      .intro p{color:var(--muted);margin-top:10px}
+
+      /* Contact quick card */
+      .contact-card{display:flex;flex-direction:column;gap:10px}
+      .contact-item{display:flex;gap:10px;align-items:center}
+      .contact-item strong{min-width:68px;color:var(--muted);font-weight:600}
+
+      /* Sections */
+      section{margin-bottom:30px}
+      h2{margin:0 0 12px;font-size:18px}
+      p,li{color:var(--muted)}
+
+      /* Skills */
+      .skills{display:flex;flex-wrap:wrap;gap:10px}
+      .skill{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;font-weight:600;color:var(--white);font-size:13px}
+
+      /* Projects: two groups - each grid of cards */
+      .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+      .proj-card{background:#0c0c0c;border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.02);overflow:hidden;transition:transform .36s,cbox-shadow .36s,box-shadow .36s}
+      .proj-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.6),0 6px 30px rgba(255,210,0,0.06)}
+      .proj-media {
+  width: 100%;
+  height: 300px; /* Increased height */
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.proj-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;background:#000;}*/ ctain if you want full view with black bars */
+  
+
+
+      .proj-card:hover .proj-media img,.proj-card:hover .proj-media video{transform:scale(1.04);}
+      .proj-card h3{margin:10px 0 6px;font-size:16px}
+      .proj-card p{margin:0;color:var(--muted);font-size:14px}
+      .proj-actions{margin-top:10px;display:flex;gap:8px}
+
+      /* Contact form */
+      .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+      .field{display:flex;flex-direction:column}
+      input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:var(--white);resize:vertical}
+      textarea{min-height:120px}
+
+      footer{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+
+      .proj-media {
+  height: 520px; /* default is usually 200px or 250px */
+}
+
+/* Fix image cropping (show full images), keep videos same */
+.proj-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  /* Shows full image without cutting */
+  background: #000;     /* Adds black padding where needed */
+  border-radius: 8px;
+}
+
+.proj-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Keeps videos cinematic and full-frame */
+  border-radius: 8px;
+}
+
+    /* skills */
+    .skill {
+  background: #FFD800; /* keep subtle dark pill background */
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #000000; /* change text color to match Hire Me button */
+  font-size: 13px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Optional glow on hover */
+.skill:hover::before {
+  opacity: 1;
+  box-shadow: 0 0 15px rgba(255, 216, 0, 0.8), 0 0 25px rgba(255, 216, 0, 0.6);
+  transform: scale(1.05);
+}
+
+.skill:hover {
+  color: #808080; /* maintain same color on hover */
+}
+
+
+
+
+      /* responsive */
+      @media (max-width:980px){
+        .hero{grid-template-columns:1fr}
+        .projects-grid{grid-template-columns:1fr}
+        .contact-grid{grid-template-columns:1fr}
+        .proj-media{height:180px}
+      }
+
+      /* reveal animation */
+      .fade-up{transform:translateY(12px);opacity:0;transition:all 520ms cubic-bezier(.15,.8,.25,1)}
+      .in-view{transform:none;opacity:1}
+
+      a[href="#"]{pointer-events:none}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">
+          <div class="logo-badge" id="logoBadge">
+            <!-- image (replace profile.jpg) -->
+            <img src="alipfp.jpg"Profile" id="pfpImg" onerror="this.style.display='none';document.getElementById('initials').style.display='flex'">
+            <div id="initials" style="display:none;align-items:center;justify-content:center;width:100%;height:100%;font-weight:700;font-size:18px;color:#111">SM</div>
+          </div>
+          <div class="logo-text">
+            <div class="name">SYED MOHAMMAD ALI RIZVI</div>
+            <div class="subtle">Graphic Designer & 2D Animator</div>
+          </div>
+        </div>
+
+        <nav>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects-2d">2D Animation</a>
+          <a href="#projects-posts">Post Design</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="intro card fade-up">
+            <h1>Hi, I'm <span style="color:var(--accent)">SYED MOHAMMAD ALI RIZVI</span></h1>
+            <p>Experienced in graphic design & 2D animation (frame by frame) for more than two years. I design marketing materials, social posts, and handcrafted frame-by-frame animations.</p>
+
+            <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+              <a class="btn" href="#contact">Hire Me</a>
+              <a class="btn secondary" href="#projects-2d">See Work</a>
+            </div>
+
+            <div style="margin-top:12px;color:var(--muted)" class="small">Available for freelance & full-time opportunities. Based in Karachi.</div>
+          </div>
+
+          <aside class="card contact-card fade-up">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:700">Contact</div>
+                <div class="small" style="margin-top:6px;color:var(--muted)">Let's discuss your project.</div>
+              </div>
+            </div>
+
+            <div class="contact-item"><strong>Phone</strong><a href="tel:+923122386344" style="color:var(--accent);text-decoration:none">+92 312 2386344</a></div>
+            <div class="contact-item"><strong>Email</strong><a href="mailto:alirizviofficial99@gmail.com" style="color:var(--accent);text-decoration:none">alirizviofficial99@gmail.com</a></div>
+            <div class="contact-item"><strong>Address</strong><span class="small">Pakistan, Karachi</span></div>
+
+            <div style="margin-top:8px;display:flex;gap:8px">
+            <a class="btn-resume" href="alicv.pdf" target="_blank" rel="noopener noreferrer">
+             Get Resume
+             </a>
+            </div>
+
+
+
+          </aside>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="about">
+  <div class="container">
+    <h2><u>ABOUT ME</u></h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>
+          I’m <strong>Syed Mohammad Ali Rizvi</strong>, a passionate <strong>Graphic Designer & 2D Animator</strong>
+          with over <strong>two years of experience</strong> in creating visual content for marketing,
+          social media, and promotional campaigns. My work blends creativity with precision —
+          turning ideas into engaging, handcrafted frame-by-frame animations and designs that tell stories.
+        </p>
+        <p>
+          I’ve collaborated with numerous brands to create social media posts, marketing visuals,
+          and animated projects that stand out in a crowded digital space. Whether working independently
+          or as part of a creative team, I focus on delivering clean, impactful results that align with
+          client goals and brand identity.
+        </p>
+        <p class="tagline">
+          <em>“Design is not just what it looks like — it’s how it feels and moves.”</em>
+        </p>
+      </div>
+      <div class="about-pfp">
+        <img src="alipfp.jpg" alt="Profile photo of Syed Mohammad Ali Rizvi">
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+        <!-- Skills -->
+        <section id="skills" class="fade-up">
+          <h2>Skills</h2>
+          <div class="card" style="margin-top:12px">
+            <div class="skills">
+              <span class="skill">Graphic Design</span>
+              <span class="skill">2D Animation (Frame-by-Frame)</span>
+              <span class="skill">Social Media Management</span>
+              <span class="skill">Team Management</span>
+              <span class="skill">Sales</span>
+              <span class="skill">Teaching</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2D Animation Projects -->
+        <section id="projects-2d" class="fade-up">
+          <h2>2D Short Animation Projects</h2>
+          <div class="projects-grid" style="margin-top:12px">
+            <article class="proj-card">
+              <div class="proj-media">
+                <!-- placeholder video files: replace video1.mp4 with your file -->
+                <video src="ani2.mp4" controls preload="metadata" poster="aliani2thumb.jpg"></video>
+              </div>
+              <h3>Short Animation — Character Study</h3>
+              <p>Hand-drawn frame-by-frame animation showcasing walk cycles and expressive timing.</p>
+              
+            </article>
+
+            <article class="proj-card">
+              <div class="proj-media">
+                <video src="ani1.mp4" controls preload="metadata" poster="ani1thumb.jpg"></video>
+              </div>
+              <h3>Promo Animation — Product Teaser</h3>
+              <p>20–30 second promotional animation created for a campaign; hand-animated frames and compositing.</p>
+             
+            </article>
+          </div>
+        </section>
+
+        <!-- Post design projects -->
+        <section id="projects-posts" class="fade-up">
+          <div class="project-category">
+  <h3>Post Design Projects</h3>
+  <div class="collage-grid">
+    <img src="pic1.jpg" alt="Post Design 1">
+    <img src="pic2.jpg" alt="Post Design 2">
+    <img src="pic3.jpg" alt="Post Design 3">
+    <img src="pic4.jpg" alt="Post Design 4">
+    <img src="pic5.jpg" alt="Post Design 5">
+    <img src="pic6.jpg" alt="Post Design 6">
+  </div>
+</div>
+
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="fade-up">
+          <h2>Contact</h2>
+          <div class="card" style="margin-top:12px">
+            <div class="contact-grid">
+              <div>
+                <div class="small" style="margin-bottom:10px">Prefer sending a message? Use the form below or email directly.</div>
+                <!-- FORMSPREE: replace the action URL with your Formspree form endpoint -->
+                <form id="contactForm" action="https://formspree.io/f/mrbywkoz" method="POST">
+                  <input type="hidden" name="_subject" value="New portfolio message">
+                  <div class="field" style="margin-bottom:8px"><label class="small">Name</label><input type="text" name="name" id="name" placeholder="Your name" required></div>
+                  <div class="field" style="margin-bottom:8px"><label class="small">Email</label><input type="email" name="_replyto" id="email" placeholder="you@example.com" required></div>
+                  <div class="field" style="margin-bottom:8px"><label class="small">Message</label><textarea name="message" id="message" placeholder="Tell me about your project" required></textarea></div>
+                  <div style="display:flex;gap:8px;align-items:center">
+                    <button class="btn" type="submit">Send Message</button>
+                    <div id="formStatus" class="small" style="color:var(--muted)"></div>
+                  </div>
+                </form>
+              </div>
+
+
+
+              <div>
+                <div style="font-weight:700">Direct Contact</div>
+                <div style="margin-top:8px" class="small">
+                  <div><strong>Phone:</strong> <a href="tel:+923122386344" style="color:var(--accent);text-decoration:none">+92 312 2386344</a></div>
+                  <div style="margin-top:6px"><strong>Email:</strong> <a href="mailto:alirizviofficial99@gmail.com" style="color:var(--accent);text-decoration:none">alirizviofficial99@gmail.com</a></div>
+                  <div style="margin-top:6px"><strong>Address:</strong> <div class="small">Pakistan, Karachi</div></div>
+                </div>
+
+     <div style="margin-top:14px">
+  <div class="small">Or connect on:</div>
+  <div style="display:flex;gap:12px;margin-top:8px">
+    <a class="social-btn" href="https://www.facebook.com/boostmeupofficial110/" target="_blank" rel="noopener noreferrer">
+      <img src="facebook.svg" alt="Facebook" />
+    </a>
+    <a class="social-btn" href="https://www.instagram.com/ali_rizvi_studio/" target="_blank" rel="noopener noreferrer">
+      <img src="instagram.svg" alt="Instagram" />
+    </a>
+    <a class="social-btn" href="https://www.linkedin.com/in/syed-mohammad-ali-rizvi/" target="_blank" rel="noopener noreferrer">
+      <img src="linkedin.svg" alt="LinkedIn" />
+    </a>
+  </div>
+</div>
+
+              </div>
+            </div>
+          </div>
+
+
+
+
+        </section>
+
+      </main>
+
+      <footer>
+        © <span id="year"></span> SYED MOHAMMAD ALI RIZVI — All rights reserved.
+      </footer>
+    </div>
+
+    <script>
+      // set year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // reveal on scroll
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); })
+      },{threshold:0.08});
+      document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+      // pfp fallback handled by onerror attribute in img; also ensure initials visible if image missing
+      const pfp = document.getElementById('pfpImg');
+      pfp.addEventListener('load', ()=>{ document.getElementById('initials').style.display = 'none' });
+      pfp.addEventListener('error', ()=>{ document.getElementById('initials').style.display = 'flex' });
+
+      // form handler: show status while redirecting to Formspree
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      form.addEventListener('submit', (ev)=>{
+        status.textContent = 'Sending...';
+      });
+
+      // prevent placeholder links
+      document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click', e=>e.preventDefault()));
+    </script>
+  </body>
+</html>
